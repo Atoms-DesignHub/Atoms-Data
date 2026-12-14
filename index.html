@@ -351,8 +351,8 @@ const STATES = {"type":"Topology","arcs":[[[6713,2338],[-14,-3],[-19,30],[-8,1],
   const projection = d3.geoOrthographic().clipAngle(90).precision(0.3);
   const path = d3.geoPath(projection, ctx);
 
-  // Starting view: centred on Europe / Middle East / Africa (lon, lat).
-  const START = { lon: 20, lat: 30, zoom: 1 };
+  // Starting view (and where the logo resets to): centred on the US (lon, lat).
+  const START = { lon: -98, lat: 40, zoom: 1 };
   let rot = [-START.lon, -START.lat, 0];
   let zoom = 1;
   let W=0,H=0,R=0,cx=0,cy=0,dpr=1,headerH=0;
@@ -796,7 +796,7 @@ const STATES = {"type":"Topology","arcs":[[[6713,2338],[-14,-3],[-19,30],[-8,1],
       vel[0]*=0.94; vel[1]*=0.94;
       draw();
     } else if(!dragging && !hovering && !pinned && !hovered && now>idleUntil && !reduceMotion && zoom<1.2){
-      rot[0] += 0.03; // slow drift when untouched and zoomed out
+      rot[0] -= 0.03; // slow drift when untouched and zoomed out: surface moves west, view travels US -> Europe
       draw();
     }
     requestAnimationFrame(tick);
